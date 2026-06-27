@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MarineShield AI Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🌊 MarineShield</h2>
+
+        <a href="/">🏠 Home</a>
+        <a href="#weather">🌦 Weather</a>
+        <a href="#risk">🤖 AI Risk</a>
+        <a href="#voice">🎙 Voice Control</a>
+        <a href="/sos" class="danger-link">🚨 SOS</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOP HEADER -->
+        <div class="topbar">
+
+            <div>
+                <h1>MarineShield AI Dashboard</h1>
+                <p class="city">📍 {{ city }}</p>
+            </div>
+
+            <!-- FIXED ALIGNMENT BADGE -->
+            <div class="status-box">
+                {% if status == "SAFE" %}
+                    <span class="badge safe">SAFE ZONE</span>
+                {% else %}
+                    <span class="badge danger">DANGER ZONE</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <!-- GRID -->
+        <div class="grid">
+
+            <!-- WEATHER -->
+            <div class="card" id="weather">
+                <h2>🌦 Weather Intelligence</h2>
+                <p>Temperature: <b>{{ weather.temperature }} °C</b></p>
+                <p>Wind: <b>{{ weather.wind }} m/s</b></p>
+                <p>Humidity: <b>{{ weather.humidity }} %</b></p>
+                <p>Pressure: <b>{{ weather.pressure }} hPa</b></p>
+            </div>
+
+            <!-- AI RISK -->
+            <div class="card" id="risk">
+                <h2>🤖 AI Risk Analysis</h2>
+                <h1 class="status">{{ status }}</h1>
+                <div class="score">{{ safety }}/100</div>
+            </div>
+
+            <!-- ROUTE -->
+            <div class="card">
+                <h2>🛥 Safe Route</h2>
+                <pre>{{ route }}</pre>
+            </div>
+
+            <!-- RESCUE -->
+            <div class="card">
+                <h2>🚤 Rescue Network</h2>
+                <ul>
+                    {% for boat in nearby_boats %}
+                    <li>{{ boat }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- VOICE CONTROL (NEW FIXED) -->
+            <div class="card" id="voice">
+                <h2>🎙 Voice Assistant</h2>
+
+                <select id="language">
+                    <option value="en-IN">English</option>
+                    <option value="kn-IN">Kannada</option>
+                    <option value="hi-IN">Hindi</option>
+                    <option value="ta-IN">Tamil</option>
+                    <option value="te-IN">Telugu</option>
+                </select>
+
+                <br><br>
+
+                <button onclick="voiceAlert()">🔊 Play Alert</button>
+                <button onclick="startListening()">🎤 Voice Detection</button>
+
+                <p id="voiceOutput"></p>
+            </div>
+
+            <!-- MAP -->
+            <div class="card full">
+                <h2>🗺 Live Map</h2>
+                <iframe
+                    src="https://maps.google.com/maps?q={{ city }}&output=embed">
+                </iframe>
+            </div>
+
+        </div>
+
+        <!-- SOS -->
+        <div class="bottom">
+            <a href="/sos">
+                <button class="danger big">🚨 EMERGENCY SOS</button>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>MarineShield AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-bg">
+
+<div class="overlay"></div>
+
+<div class="container home-content">
+
+    <h1>🌊 MarineShield AI</h1>
+    <h3>Predict Before Disaster. Rescue Before It's Too Late.</h3>
+
+    <form action="/dashboard" method="POST">
+
+        <label>Enter Coastal City</label>
+
+        <input type="text" name="city" placeholder="Example: Mangalore" required>
+
+        <button type="submit">Predict Safety</button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

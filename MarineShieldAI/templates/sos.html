@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SOS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚨 Emergency SOS</h1>
+
+    <p>Press button to send emergency alert</p>
+
+    <button id="sosButton" class="danger">SEND SOS</button>
+
+    <h2 id="message"></h2>
+
+    <a href="/"><button>Home</button></a>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
